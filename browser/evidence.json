@@ -1,0 +1,26 @@
+{
+  "manifest": "b21a22ef031759fa2fd06961df747c98b6d26e065f677f62e0c38da6008f8901",
+  "control": "aef281b544e6645bcb7544f6d73ad3dab76b5f91618436e9abac839931e072c6",
+  "engine": "d6a633d1fdc0c5f88f9df385750b305dadf95528",
+  "versions": {
+    "rustc": "1.99.1",
+    "emscripten": "6.0.9-git",
+    "clang": "22.1.8",
+    "chromium": "159.0.8154.107",
+    "node": "v24.22.3",
+    "playwright": "1.59.1"
+  },
+  "artifacts": {
+    "/controller.wasm": "4b638b4554be1b9685d400a4106749de33f14c037076cbf6d77ed69dfdfc7271",
+    "/audiocpp_cli.js": "f722c8feffc00553a6f5bdfbdbc0b56470ae2688d86ffc165387574e4cbf3047",
+    "/audiocpp_cli.wasm": "7e0288e9ac93fc018d5b298ba84e74ff26621aa7a6b0ac62810c5c6a467e79f2"
+  },
+  "pcm16le": [
+    "f987898cf973bcb8b66852e28be886330b3fef38553e1699e5b5fc77810b3274",
+    "f655bbd6df7e60496d00d6822934bc3410291b86501f2f8efa98c6f767391a2b",
+    "f9dd344d8a26c0db434598f096355da776caeb7f1b81c1ae2b1f7225c19c5769",
+    "269c21eed8aa9fba71372bb24acc63fd55d8de2dfdaa094394e4444448703822",
+    "5a57eff762f1853affe141765600f1e15ffb51db138fd7e9347e422341e2523b",
+    "bbbdda0d6278bf6a9a68f2922207e830c87d1779fe501bf1acead5a0cc63f11e"
+  ]
+}
