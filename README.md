@@ -20,6 +20,19 @@ The median Resemblyzer cosine scores against two held-out recordings were 0.842 
 
 The retained 380 ms capture-clock buffer had no underruns or queue growth. Median delay was 501 ms, p95 was 528 ms, and the maximum was 565 ms. **49 of 97 starts exceeded 500 ms.** The 320 ms variant had six underruns. Independent timer playback had 18. Each configuration ran once. The scripts retain only the 380 ms implementation.
 
+## Hugging Face checkpoints
+
+[checkpoints.json](checkpoints.json) pins the Hub files present in the prepared lab. The FP32 MeanVC2 GGUF matches the listed conversion revision by SHA-256. This inventory does not change which snapshot the original engines select. The [checkpoint skill](.agents/skills/voice-checkpoints/SKILL.md) describes updates and licensing checks. See the [Hugging Face Skills reference for CLI 2.8.0](https://github.com/huggingface/skills/blob/a36995947892afcd42e27f168c9d9962f54ff273/skills/hf-cli/SKILL.md).
+
+From the lab root with the `.omni` environment installed, preview a download and check local files offline:
+
+```sh
+nix develop --command .omni/bin/python checkpoints.py omnivoice
+nix develop --command .omni/bin/python checkpoints.py omnivoice --verify
+```
+
+Choose `omnivoice`, `turbo`, `whisper` or `meanvc2`. Use `--fetch` to download the listed files and verify them. The script checks SHA-256 for the listed large files and presence for the other files. It uses `private/hf/hub` for snapshots and `audio.cpp/models` for the GGUF. Public reads work without a token.
+
 ## Planned public comparison
 
 The dashboard and browser runner are planned, not available yet. The recorded baseline is [405aaeb](https://github.com/tyler274/voice-lab/commit/405aaebe903ed74113e088046658fdcb3a37bf41).
