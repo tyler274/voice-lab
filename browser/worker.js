@@ -45,7 +45,8 @@ async function run({model, refs, transcripts}, controller) {
   const wavs = await Promise.all(refs.map(f => f.arrayBuffer()));
   const hashes = await Promise.all(wavs.map(digest));
   if (hashes[0] === hashes[1]) throw Error('Identical control');
-  postMessage({phase: 'Checking model SHA-256', hashes});
+  const transcriptsSha256 = await Promise.all(transcripts.map(t => digest(new TextEncoder().encode(t))));
+  postMessage({phase: 'Checking model SHA-256', hashes, transcriptsSha256});
   const bytes = new Uint8Array(await model.arrayBuffer());
   const sha256 = await digest(bytes);
   if (sha256 !== '0e5a721edd1b08d9067ef66f40ded609a6b14f5a8445c703f9869736cabd350a') {

@@ -1,17 +1,16 @@
 """Read-only local checks. Run with the prepared lab's .tools (asr) and .omni (voice)."""
-import json
 import re
 import sys
 from pathlib import Path
+from verify import verify
 
-mode, directory, release = sys.argv[1:]
+mode, directory, release, control_file, report_sha256 = sys.argv[1:]
 folder = Path(directory)
 sources = Path(release) / 'sources'
-report = json.loads((folder / 'report.json').read_text())
-metrics = [json.loads(line) for line in report['log'].splitlines() if '"rtf":' in line]
-metrics.sort(key=lambda row: row['i'])
-if [r['i'] for r in metrics] != list(range(6)) or report['blocked'] or '"completed":6' not in report['log']:
-    raise SystemExit('Incomplete measurements or blocked network request')
+metrics = verify(folder, Path(release), Path(control_file), report_sha256)
+if mode == 'verify':
+    print('Verified six trials and conditioning inputs')
+    raise SystemExit(0)
 if mode == 'asr':
     from faster_whisper import WhisperModel
     model = WhisperModel(str(Path(release).resolve().parents[1] / 'private/hf/hub/models--Systran--faster-whisper-small.en/snapshots/d1d751a5f8271d482d14ca55d9e2deeebbae577f'),

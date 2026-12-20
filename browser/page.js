@@ -29,11 +29,12 @@ worker.onmessage = async ({data}) => {
     player.src = URL.createObjectURL(new Blob([audio], {type: 'audio/wav'}));
     await ready;
     const playableMs = performance.timeOrigin + performance.now() - start;
+    // audio.cpp emits a canonical 44-byte header followed by mono PCM16LE.
+    const pcm16le = new Uint8Array(await crypto.subtle.digest('SHA-256', audio.subarray(44))).toHex();
     const decoded = await new OfflineAudioContext(1, 1, 24000).decodeAudioData(audio.buffer);
     const pcm = decoded.getChannelData(0);
-    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', pcm)).toHex();
-    if (seen.has(hash)) throw Error('Duplicate PCM');
-    seen.add(hash);
+    if (seen.has(pcm16le)) throw Error('Duplicate PCM');
+    seen.add(pcm16le);
     const rms = Math.sqrt(pcm.reduce((s, x) => s + x * x, 0) / pcm.length);
     const rtf = (await controller).instance.exports.rtf(metrics.wall, decoded.duration, rms);
     if (rtf < 0) throw Error('Invalid timing, short or silent output');
@@ -45,7 +46,7 @@ worker.onmessage = async ({data}) => {
     download.textContent = 'Save WAV';
     row.append(`Trial ${metrics.i} (ref ${metrics.ref}): ${metrics.text} `, player, download);
     el('results').append(row);
-    log({...metrics, playableMs, seconds: decoded.duration, rms, rtf, hash,
+    log({...metrics, playableMs, seconds: decoded.duration, rms, rtf, pcm16le,
       pageJsHeapBytes: performance.memory?.usedJSHeapSize ?? null});
     if (++count === 6) log('Review speech, speaker identity and network trace manually. Not a pass.');
   } catch (e) { fail(e); }
