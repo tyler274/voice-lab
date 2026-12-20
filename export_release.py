@@ -33,7 +33,7 @@ LIVE = {
     "capture320": ("1797747469", "320 ms capture clock"),
 }
 # Trust anchor for the exact reviewed file list and bytes, including the logs.
-MANIFEST_SHA256 = "5cd9a87b257f56936863a49170025e79a926583c41007e4a0b772c381c204976"
+MANIFEST_SHA256 = "b21a22ef031759fa2fd06961df747c98b6d26e065f677f62e0c38da6008f8901"
 
 
 def require(ok, message):

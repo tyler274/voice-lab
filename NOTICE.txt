@@ -19,6 +19,9 @@ Resemble AI Chatterbox Turbo, MIT:
 https://huggingface.co/ResembleAI/chatterbox-turbo/tree/749d1c1a46eb10492095d68fbcf55691ccf137cd
 SYSTRAN faster-whisper-small.en, MIT:
 https://huggingface.co/Systran/faster-whisper-small.en/tree/d1d751a5f8271d482d14ca55d9e2deeebbae577f
-audio.cpp MeanVC2 GGUF conversion, mixed repository terms (other),
-no redistribution rights inferred from conversion:
-https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/6cfb9fb92f11caa4c99665eff95f9ed44daad818
+ASLP-lab MeanVC2 model, Apache License 2.0. The model card requires
+proper consent from people whose voices are converted or used as references:
+https://huggingface.co/ASLP-lab/MeanVC2/blob/39cdd19522fe896c227da691314d9a0e3b995486/README.md
+audio.cpp lists the MeanVC2 GGUF conversion under Apache License 2.0:
+https://huggingface.co/audio-cpp/audio.cpp-gguf/blob/6cfb9fb92f11caa4c99665eff95f9ed44daad818/README.md
+These model licenses do not establish the terms for recordings or outputs.
