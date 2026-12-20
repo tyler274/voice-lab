@@ -1,0 +1,27 @@
+Aha / Nihilux voice comparison, v1
+Recorded experiment: https://github.com/tyler274/voice-lab/commit/405aaebe903ed74113e088046658fdcb3a37bf41
+
+Aha / Nihilux recordings, excerpts, transcripts and generated examples are
+included with permission for this comparison. No general license to reuse
+the voice or recordings is granted. No model weights are included.
+
+Replay narration: LibriSpeech ASR corpus, V. Panayotov, G. Chen, D. Povey
+and S. Khudanpur, 2015, https://www.openslr.org/12/ (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/). The source excerpt was
+repeated with pauses and converted with MeanVC2; original.wav and
+converted.wav are time-aligned listening excerpts, not delay measurements.
+
+Model inventory and file digests: checkpoints.json. Cached files do not
+by themselves establish the runtime selection. Consult upstream terms:
+OmniVoice (k2-fsa), CC BY-NC weights, noncommercial only:
+https://huggingface.co/k2-fsa/OmniVoice/tree/3fc979d1cd72492cd679c5ac2611e0d7ac047ba1
+Resemble AI Chatterbox Turbo, MIT:
+https://huggingface.co/ResembleAI/chatterbox-turbo/tree/749d1c1a46eb10492095d68fbcf55691ccf137cd
+SYSTRAN faster-whisper-small.en, MIT:
+https://huggingface.co/Systran/faster-whisper-small.en/tree/d1d751a5f8271d482d14ca55d9e2deeebbae577f
+ASLP-lab MeanVC2 model, Apache License 2.0. The model card requires
+proper consent from people whose voices are converted or used as references:
+https://huggingface.co/ASLP-lab/MeanVC2/blob/39cdd19522fe896c227da691314d9a0e3b995486/README.md
+audio.cpp lists the MeanVC2 GGUF conversion under Apache License 2.0:
+https://huggingface.co/audio-cpp/audio.cpp-gguf/blob/6cfb9fb92f11caa4c99665eff95f9ed44daad818/README.md
+These model licenses do not establish the terms for recordings or outputs.
