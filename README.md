@@ -33,6 +33,15 @@ nix develop --command .omni/bin/python checkpoints.py omnivoice --verify
 
 Choose `omnivoice`, `turbo`, `whisper` or `meanvc2`. Use `--fetch` to download the listed files and verify them. The script checks SHA-256 for the listed large files and presence for the other files. It uses `private/hf/hub` for snapshots and `audio.cpp/models` for the GGUF. Public reads work without a token.
 
+## Planned public comparison
+
+The dashboard and browser runner are planned, not available yet. The recorded baseline is [405aaeb](https://github.com/tyler274/voice-lab/commit/405aaebe903ed74113e088046658fdcb3a37bf41).
+
+1. **Release the evidence.** Package the authorized recordings, transcripts, trial and onset measurements, blind key and checksums as a separate release. Verify 78 dialogue requests and three five-minute replays. The 60 blind files reuse 15 generated takes. Only the 380 ms replay implementation remains available for new runs.
+2. **Compare and listen.** Build `/tools/voice-lab` in [DabneyMoeWebsite](https://github.com/tyler274/DabneyMoeWebsite). Render results without WebGPU. Let visitors compare level-matched takes before revealing their engines. Use recorded onsets for delay, not the aligned listening previews.
+3. **Test local inference independently.** Use Rust/WASM controls and an [audio.cpp WebGPU worker](https://github.com/0xShug0/audio.cpp/blob/d6a633d1fdc0c5f88f9df385750b305dadf95528/docs/build/webgpu.md). Check new prompts and changed references before calling it cloning. Report Q8_0 browser results separately from FP16 CUDA.
+4. **Offer an opt-in runner only after both checks pass.** Keep prompts and audio on the device. Show model requirements before loading. Preserve playback on unsupported browsers.
+
 ## Experiment scope
 
 The test used [Voicebox](https://github.com/tyler274/voicebox/tree/3448b18eb769349bf64a1e54737aa368a1446678), [OmniVoice](https://github.com/tyler274/OmniVoice/tree/e3c7218c3b4ed7271d712a47f88085bda802bada), [OmniVoice weights](https://huggingface.co/k2-fsa/OmniVoice/tree/3fc979d1cd72492cd679c5ac2611e0d7ac047ba1) and [audio.cpp CUDA 12.8](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic) with MeanVC2 FP32. OmniVoice weights are noncommercial.
