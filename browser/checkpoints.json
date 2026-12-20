@@ -1,0 +1,12 @@
+{
+  "omnivoice_q8_0": {
+    "repo": "audio-cpp/audio.cpp-gguf",
+    "revision": "6cfb9fb92f11caa4c99665eff95f9ed44daad818",
+    "sha256": {
+      "OmniVoice-GGUF/omnivoice-q8_0.gguf": "0e5a721edd1b08d9067ef66f40ded609a6b14f5a8445c703f9869736cabd350a"
+    },
+    "bytes": 1350296096,
+    "original": "https://huggingface.co/k2-fsa/OmniVoice/tree/3fc979d1cd72492cd679c5ac2611e0d7ac047ba1",
+    "weights_license": "CC BY-NC; noncommercial only. The original model card is a license reference, not evidence of the converter's source revision."
+  }
+}
