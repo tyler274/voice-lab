@@ -33,6 +33,24 @@ nix develop --command .omni/bin/python checkpoints.py omnivoice --verify
 
 Choose `omnivoice`, `turbo`, `whisper` or `meanvc2`. Use `--fetch` to download the listed files and verify them. The script checks SHA-256 for the listed large files and presence for the other files. It uses `private/hf/hub` for snapshots and `audio.cpp/models` for the GGUF. Public reads work without a token.
 
+## Rebuild or verify the evidence
+
+From the prepared lab root, use the `tools.lock` environment and Nix shell. This is an offline export of saved results, not a model run. It requires the original inputs to build, but not to verify an unpacked copy:
+
+```sh
+nix develop --command .tools/bin/python export_release.py
+nix develop --command .tools/bin/python export_release.py --verify release-staging/v1
+nix develop --command .tools/bin/python -m unittest test_export_release
+```
+
+The exporter refuses to replace `release-staging/v1`. It checks batch `1797746405` against the run log, regenerates the `score.py` pair order and -26 LUFS normalization, and compares all CSV fields. A pinned SHA-256 covers the exact manifest and, through it, every payload. A changed digest requires a new review, not a blind pin update. Only the verified directory is staged. Nothing is uploaded.
+
+- `manifest.json` identifies the experiment, batch and GPU. `trials.json` contains timings, seeds, ASR and similarity by take. `references.json` maps transcripts and cut times to `sources/`. `takes/` contains the generated waveforms. WAVs retain samples, not container metadata.
+- `blind/` includes the key, both orders of each pair and three normalized reference cuts. `website/snapshot.json` uses paths relative to `website/`, one target and 15 unique trial-zero clips. Each line has six A/B presentations, not six independent comparisons. `full`, `paced`, `cold` and `warm` summarize 20, 5, 1 and 25 requests per engine. Gaps are summed per request before taking the median.
+- `live/` includes the three scored runs only. Input/output clocks and the first chunk column are seconds relative to the first input frame. See `live.py` for the other metric columns. `measurements.json` contains onsets, stats, chunks and underrun logs. `original.wav` and `converted.wav` are aligned examples, not latency demonstrations.
+
+Read [NOTICE.txt](NOTICE.txt) for attribution and terms. The release does not include weights, raw application state, profiles, smoke runs or unstructured logs. Publication and anonymous download verification are separate steps.
+
 ## Planned public comparison
 
 The dashboard and browser runner are planned, not available yet. The recorded baseline is [405aaeb](https://github.com/tyler274/voice-lab/commit/405aaebe903ed74113e088046658fdcb3a37bf41).
