@@ -1,0 +1,31 @@
+# Aha / Nihilux voice comparison
+
+**Use standalone OmniVoice for complete English lines on this RTX 4090.** It had the shortest median wait for speech. No live conversion configuration met the 500 ms deadline without underruns. The closest match to the acting remains an open listening question.
+
+## Dialogue
+
+[Dialogue results](dialogue.csv) cover four complete lines and one paced case. Each setup ran five warm trials per case in rotating order. One cold request per setup is reported separately. All 75 warm requests produced audio without detected clipping.
+
+For the 20 complete lines per setup, median time to first speech was 1.174 s for standalone OmniVoice, 1.441 s for Voicebox with OmniVoice, and 1.622 s for Voicebox with Chatterbox Turbo. On paced clauses, Chatterbox Turbo started first at 1.242 s median. It had 86 ms of median total playback gaps per paced turn.
+
+First speech means time until the waveform was available plus its leading silence, not speaker hardware latency. Paced trials include waiting for the text. Real-time factor is generation time divided by audio duration. Voicebox builds the full waveform before its streaming endpoint sends bytes.
+
+Both OmniVoice paths used the same checkpoint, FP16, 32 steps, seeds, and 7.99 s reference. Voicebox trimmed the reference to 7.795 s. The setups also used different Transformers versions. A separate warmed profile showed 178 ms in garbage collection for one Voicebox request. It does not explain the entire difference.
+
+The median Resemblyzer cosine scores against two held-out recordings were 0.842 for standalone, 0.843 for Voicebox OmniVoice, and 0.825 for Turbo. The ranges overlap. These scores measure speaker resemblance, not emotion. All three shortened the longest pause on both held-out lines. Whisper flagged zero, one, and three transcript mismatches respectively. These flags are not confirmed speech errors.
+
+## Live conversion
+
+[PipeWire results](live.csv) cover three five-minute replays of LibriSpeech narration with pauses and continuous speech. Each matched 97 speech starts between software capture and virtual microphone output. No physical microphone, network, or call was tested.
+
+The retained 380 ms capture-clock buffer had no underruns or queue growth. Median delay was 501 ms, p95 was 528 ms, and the maximum was 565 ms. **49 of 97 starts exceeded 500 ms.** The 320 ms variant had six underruns. Independent timer playback had 18. Each configuration ran once. The scripts retain only the 380 ms implementation.
+
+## Experiment scope
+
+The test used [Voicebox](https://github.com/tyler274/voicebox/tree/3448b18eb769349bf64a1e54737aa368a1446678), [OmniVoice](https://github.com/tyler274/OmniVoice/tree/e3c7218c3b4ed7271d712a47f88085bda802bada), [OmniVoice weights](https://huggingface.co/k2-fsa/OmniVoice/tree/3fc979d1cd72492cd679c5ac2611e0d7ac047ba1) and [audio.cpp CUDA 12.8](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic) with MeanVC2 FP32. OmniVoice weights are noncommercial.
+
+This is a record of a local experiment, not a self-contained installation. The lockfiles describe separate Python environments. The `lab` launcher expects sibling checkouts within this directory, cached weights, and an installed audio.cpp library under `private/runtime`. The Nix shell provides system tools, not the models.
+
+Audio, transcripts, profiles, model files, and raw logs stay outside Git. Use only authorized recordings. `clips.py` reads a mono `private/raw.wav` and `private/segments.json` with rows `[name, start_seconds, end_seconds, transcript]` for `target`, `trick`, and `vacation`. Replay uses a distinct 16 kHz mono `private/source.wav`.
+
+On the prepared machine, `./lab dialogue` runs trials against `./lab api`. `./lab score` creates listening pairs for `./lab listen`. `./lab replay 300` runs the virtual microphone test. `./lab measure DIRECTORY` scores it. `export_results.py` takes the scored dialogue directory followed by `name=directory` arguments for measured replays. It writes both CSV files without audio or transcripts.

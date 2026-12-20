@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$(realpath "$0")")"
+if [[ ${LAB:-} != "$PWD" ]]; then exec nix develop --command bash ./lab "$@"; fi
+export HF_HUB_OFFLINE=1
+case ${1:-help} in
+  api) cd private; exec ../.box/bin/python -m uvicorn backend.main:app --app-dir ../voicebox --host 127.0.0.1 --port 17493 ;;
+  web) cd voicebox/web; exec bun run dev --host 127.0.0.1 --strictPort ;;
+  sources) pactl list short sources ;;
+  build) g++ -std=c++17 -O2 convert.cpp -Iprivate/runtime/include -Lprivate/runtime/libs -Wl,-rpath,"$PWD/private/runtime/libs" -Wl,--allow-shlib-undefined -laudiocpp -lsndfile -o private/convert ;;
+  mic) exec .tools/bin/python live.py --mic "${2:?supply an exact source name from ./lab sources}" ;;
+  replay) exec .tools/bin/python live.py --seconds "${2:-300}" ;;
+  measure) exec .tools/bin/python measure.py "${2:?supply a private/live-* directory}" ;;
+  clips) exec .tools/bin/python clips.py ;;
+  dialogue) exec .omni/bin/python dialogue.py --cold ;;
+  score) exec .tools/bin/python score.py ;;
+  similarity) shift; exec .omni/bin/python similarity.py "$@" ;;
+  listen) exec .tools/bin/python -m http.server 5174 --bind 127.0.0.1 --directory "private/$(<private/latest)/listen" ;;
+  freeze) for env in box omni tools; do uv pip freeze --python ".$env/bin/python" | python -c 'import sys,pathlib;pathlib.Path(sys.argv[1]).write_text(sys.stdin.read().replace(pathlib.Path.cwd().as_uri()+"/OmniVoice","./OmniVoice"))' "$env.lock"; done ;;
+  *) printf '%s\n' 'Use ./lab api and ./lab web in separate terminals.' './lab sources | mic SOURCE | replay [SECONDS] | measure DIRECTORY | clips | dialogue | score | similarity [DIRECTORY] | listen | build | freeze' ;;
+esac

@@ -1,0 +1,12 @@
+private/
+voicebox/
+OmniVoice/
+audio.cpp/
+.tools/
+.omni/
+.box/
+__pycache__/
+result
+*.wav
+*.webm
+*.gguf

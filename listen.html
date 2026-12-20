@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nihilux listening pairs</title>
+<style>
+body{font:17px system-ui;max-width:52rem;margin:3rem auto;padding:0 1rem;color:#e8ecfa;background:#141821}
+h1{font-size:1.8rem}p{line-height:1.5;color:#bec9dc}section{padding:1rem 0;border-top:1px solid #46516a}
+select{font:inherit;padding:.55rem;border-radius:.5rem;background:#273247;color:inherit;border:1px solid #607699}
+audio{width:100%}label{display:block;margin:1rem 0}#pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+[hidden]{display:none}
+</style>
+<h1>Nihilux listening pairs</h1>
+<p>Private synthetic speech samples. Compare the voice, emotional shifts, pauses, clarity and artifacts. The two passes reverse the order. Treat inconsistent choices as ties. The answer key sits outside this folder.</p>
+<label>Cloning reference<audio controls preload="none" src="target.wav"></audio></label>
+<section>
+<label>Line <select id="line"><option value="trick">A new trick</option><option value="vacation">A vacation</option><option value="new">The ending</option><option value="long">The curtain, full line</option><option value="paced">The curtain, paced clauses</option></select></label>
+<label id="held">Original performance<audio controls preload="none" id="original"></audio></label>
+<label>Pair <select id="pairNumber"><option>1</option><option>2</option><option>3</option></select></label>
+<label>Pass <select id="turn"><option>1</option><option>2</option></select></label>
+<div id="pair"><label>A<audio id="a" controls preload="none"></audio></label><label>B<audio id="b" controls preload="none"></audio></label></div>
+<p id="stem"></p></section>
+<script>
+const el=id=>document.getElementById(id);
+function update(){
+  const line=el('line').value;
+  const stem=[line,el('pairNumber').value,el('turn').value].join('-');
+  el('held').hidden=!['trick','vacation'].includes(line);
+  if(!el('held').hidden) el('original').src=line+'.wav';
+  else el('original').pause();
+  el('a').src=stem+'-A.wav';
+  el('b').src=stem+'-B.wav';
+  el('stem').textContent=stem;
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=update);
+document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()}),true);
+update();
+</script></html>
